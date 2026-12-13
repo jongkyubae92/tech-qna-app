@@ -37,8 +37,8 @@
 
 ## 2. 🛠 기술 스택 (Tech Stack)
 
-| :구분: | :기술: | :선정 이유: |
-| :---: | :---: | :--- |
+| 구분: | 기술: | 선정 이유 |
+| :---: | :---: | :---: |
 | **Frontend** | React 18, Vite | 컴포넌트 기반 UI 모듈화 및 빠른 로컬 개발 환경 구축 |
 | **Routing** | React Router DOM v6 | 중첩 라우팅(`Outlet`)을 통한 공통 레이아웃 유지 및 동적 파라미터(`:id`) 처리 |
 | **State Management** | React Hooks, Context API | 서버 상태는 커스텀 훅으로 분리하고, 전역 알림 UI는 Context로 경량 관리 |
