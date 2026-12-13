@@ -26,7 +26,7 @@
 
 ### (4) **질문 등록 및 수정 (`/qna/new`, `/qna/:id/edit`)**
    * 필수 입력값 및 답변 최소 길이(10자 이상) 유효성 검증(Validation)<br>
-   * 입력 내용이 실제 카드 UI에 어떻게 보일지 즉시 확인<br>하는 **실시간 카드 미리보기** 지원<br><br>
+   * 입력 내용이 실제 카드 UI에 어떻게 보일지 즉시 확인하는 **실시간 카드 미리보기** 지원<br><br>
 
 ### (5) **사용자 경험(UX) 상태 처리**
    * 네트워크 요청 상태에 따른 **로딩 스피너(`Loading`)**, **에러 재시도(`ErrorState`)**, **빈 목록 안내(`EmptyState`)** 분기 처리<br>
@@ -38,7 +38,7 @@
 ## 2. 🛠 기술 스택 (Tech Stack)
 
 | 구분 | 기술 | 선정 이유 |
-| :---: | :---: | :---: |
+| :---: | :---: | :--- |
 | **Frontend** | React 18, Vite | 컴포넌트 기반 UI 모듈화 및 빠른 로컬 개발 환경 구축 |
 | **Routing** | React Router DOM v6 | 중첩 라우팅(`Outlet`)을 통한 공통 레이아웃 유지 및 동적 파라미터(`:id`) 처리 |
 | **State Management** | React Hooks, Context API | 서버 상태는 커스텀 훅으로 분리하고, 전역 알림 UI는 Context로 경량 관리 |
@@ -115,9 +115,9 @@ npm run dev
 
 ## ６. 🔧 주요 트러블슈팅 (Troubleshooting)
 ### (1) Supabase 테이블 권한 오류 (permission denied for table qna_items)
-- 원인: SQL Editor로 테이블을 수동 생성할 때 기본 익명 사용자(anon) 역할에 대한 테이블 접근 권한(GRANT)이 자동 부여되지 않아 조회가 차단됨.<br>
-- 해결: anon 및 authenticated 역할에 테이블·시퀀스 권한을 부여하고 학습용 환경에 맞게 RLS 정책을 조정하여 해결.<br><br>
+- 원인 : SQL Editor로 테이블을 수동 생성할 때 기본 익명 사용자(anon) 역할에 대한 테이블 접근 권한(GRANT)이 자동 부여되지 않아 조회가 차단됨.<br>
+- 해결 : anon 및 authenticated 역할에 테이블·시퀀스 권한을 부여하고 학습용 환경에 맞게 RLS 정책을 조정하여 해결.<br><br>
 
 ### (2) PA 배포 환경 새로고침 시 404 에러 방지
-- 원인: 브라우저에서 /qna/1 같은 하위 경로로 직접 접근하거나 새로고침할 경우 정적 호스팅 서버가 해당 경로의 HTML 파일을 찾지 못함.<br>
-- 해결: 루트 경로에 vercel.json을 추가하여 모든 경로 요청(/(.*))을 /index.html로 리라이트하도록 설정.<br><br>
+- 원인 : 브라우저에서 /qna/1 같은 하위 경로로 직접 접근하거나 새로고침할 경우 정적 호스팅 서버가 해당 경로의 HTML 파일을 찾지 못함.<br>
+- 해결 : 루트 경로에 vercel.json을 추가하여 모든 경로 요청(/(.*))을 /index.html로 리라이트하도록 설정.<br><br>
