@@ -7,7 +7,7 @@
 ![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=flat-square&logo=vercel&logoColor=white)
 
 > **핵심 CS 및 프론트엔드 기술 면접 질문을 체계적으로 기록하고 복습하기 위한 SPA(Single Page Application) 웹 서비스**<br>
-> React의 컴포넌트 계층 설계, 커스텀 훅을 통한 비동기 데이터 분리, 그리고 Supabase BaaS 연동을 통한 전체 CRUD 파이프라인을 구현함<br>
+> React의 컴포넌트 계층 설계, 커스텀 훅을 통한 비동기 데이터 분리, 그리고 Supabase BaaS 연동을 통한 전체 CRUD 파이프라인을 구현함<br><br>
 
 - 외부 접속 URL : [https://tech-qna-app.vercel.app](https://tech-qna-app.vercel.app) (또는 Visit 버튼으로 열린 배포 URL)<br><br>
 - GitHub 레포지토리 URL : [https://github.com/jongkyubae92/tech-qna-app](https://github.com/jongkyubae92/tech-qna-app)
