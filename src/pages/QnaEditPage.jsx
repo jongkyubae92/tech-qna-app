@@ -1,10 +1,10 @@
 ﻿import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useQnaDetail } from '../hooks/useQnaDetail';
 import { useToast } from '../context/ToastContext';
-import Loading from '../components/Loading';
-import ErrorState from '../components/ErrorState';
+import AsyncState from '../components/AsyncState';
+import Button from '../components/Button';
 import QnaForm from '../components/QnaForm';
 
 export default function QnaEditPage() {
@@ -31,18 +31,26 @@ export default function QnaEditPage() {
     }
   };
 
-  if (loading) return <Loading />;
-  if (error) return <ErrorState message={error} onRetry={refetch} />;
-
   return (
-    <div>
-      <h1 style={{ marginBottom: '1.5rem' }}>면접 질문 수정</h1>
-      {submitError && (
-        <div className="card" style={{ borderColor: '#ef4444', color: '#dc2626', marginBottom: '1rem' }}>
-          {submitError}
+    <AsyncState
+      loading={loading}
+      error={error}
+      onRetry={refetch}
+      isEmpty={!item}
+      emptyMessage="수정할 질문을 찾을 수 없습니다."
+      emptyAction={<Link to="/qna"><Button>목록으로 돌아가기</Button></Link>}
+    >
+      {() => (
+        <div>
+          <h1 style={{ marginBottom: '1.5rem' }}>면접 질문 수정</h1>
+          {submitError && (
+            <div className="card" style={{ borderColor: '#ef4444', color: '#dc2626', marginBottom: '1rem' }}>
+              {submitError}
+            </div>
+          )}
+          <QnaForm initialData={item} onSubmit={handleUpdate} isSubmitting={isSubmitting} submitLabel="수정 완료" />
         </div>
       )}
-      <QnaForm initialData={item} onSubmit={handleUpdate} isSubmitting={isSubmitting} submitLabel="수정 완료" />
-    </div>
+    </AsyncState>
   );
 }

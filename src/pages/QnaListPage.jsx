@@ -1,8 +1,7 @@
 ﻿import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQnaList } from '../hooks/useQnaList';
-import Loading from '../components/Loading';
-import ErrorState from '../components/ErrorState';
+import AsyncState from '../components/AsyncState';
 import QnaList from '../components/QnaList';
 import Button from '../components/Button';
 
@@ -13,6 +12,7 @@ export default function QnaListPage() {
   const [selectedCategory, setSelectedCategory] = useState('전체');
   const [searchTerm, setSearchTerm] = useState('');
 
+  // items·카테고리·검색어 중 하나가 바뀔 때만 다시 계산 (필터 변경 → 목록 변경)
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
       const matchCat = selectedCategory === '전체' || item.category === selectedCategory;
@@ -22,6 +22,9 @@ export default function QnaListPage() {
       return matchCat && matchKeyword;
     });
   }, [items, selectedCategory, searchTerm]);
+
+  // 빈 상태는 두 가지: 데이터 자체가 없음 / 필터 결과가 없음
+  const hasNoData = items.length === 0;
 
   return (
     <div>
@@ -41,9 +44,16 @@ export default function QnaListPage() {
         <input className="form-control" placeholder="질문 제목이나 답변 키워드로 검색하세요..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
       </div>
 
-      {loading && <Loading />}
-      {error && <ErrorState message={error} onRetry={refetch} />}
-      {!loading && !error && <QnaList items={filteredItems} emptyAction={<Link to="/qna/new"><Button>첫 질문 작성하기</Button></Link>} />}
+      <AsyncState
+        loading={loading}
+        error={error}
+        onRetry={refetch}
+        isEmpty={filteredItems.length === 0}
+        emptyMessage={hasNoData ? '표시할 데이터가 없습니다.' : '검색 조건에 맞는 질문이 없습니다.'}
+        emptyAction={hasNoData ? <Link to="/qna/new"><Button>첫 질문 작성하기</Button></Link> : null}
+      >
+        {() => <QnaList items={filteredItems} />}
+      </AsyncState>
     </div>
   );
 }

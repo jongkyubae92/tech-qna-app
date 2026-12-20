@@ -1,7 +1,6 @@
 ﻿import { Link } from 'react-router-dom';
 import { useQnaList } from '../hooks/useQnaList';
-import Loading from '../components/Loading';
-import ErrorState from '../components/ErrorState';
+import AsyncState from '../components/AsyncState';
 import QnaList from '../components/QnaList';
 import Button from '../components/Button';
 
@@ -23,9 +22,16 @@ export default function HomePage() {
       </section>
 
       <h2 style={{ fontSize: '1.25rem' }}>최근 등록된 질문 (최신 3건)</h2>
-      {loading && <Loading />}
-      {error && <ErrorState message={error} onRetry={refetch} />}
-      {!loading && !error && <QnaList items={recentItems} />}
+      <AsyncState
+        loading={loading}
+        error={error}
+        onRetry={refetch}
+        isEmpty={recentItems.length === 0}
+        emptyMessage="아직 등록된 면접 질문이 없습니다."
+        emptyAction={<Link to="/qna/new"><Button>첫 질문 작성하기</Button></Link>}
+      >
+        {() => <QnaList items={recentItems} />}
+      </AsyncState>
     </div>
   );
 }

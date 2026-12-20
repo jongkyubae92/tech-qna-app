@@ -1,10 +1,8 @@
 ﻿import QnaCard from './QnaCard';
-import EmptyState from './EmptyState';
 
-export default function QnaList({ items, emptyAction }) {
-  if (items.length === 0) {
-    return <EmptyState message="등록된 면접 질문이 없습니다." action={emptyAction} />;
-  }
+// 받은 items를 카드 그리드로 그리기만 하는 순수 표시 컴포넌트.
+// 빈 목록 처리는 페이지에서 <AsyncState isEmpty>로 통일해서 맡는다.
+export default function QnaList({ items }) {
   return (
     <div className="grid-list">
       {items.map((item) => (
