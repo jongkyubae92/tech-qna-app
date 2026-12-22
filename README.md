@@ -339,6 +339,16 @@ const handleChange = (e) => {
 
 <br>
 
+<img width="1600" height="860" alt="image" src="https://github.com/user-attachments/assets/f897fbbb-fc91-4649-99fb-ac018d7ba08d" />
+
+```
+내가 좋아요를 누릅니다.
+코드는 "좋아요 = 눌림"이라는 값만 바꿉니다.
+React가 그 값을 보고 버튼 색을 알아서 바꿉니다.
+```
+
+<br>
+
 | 종류 | 사용자가 한 일 | 바뀐 state | 화면 변화 |
 | :---: | --- | --- | --- |
 | **입력** | 폼에 글자 입력 | `formData` | 아래 **미리보기 카드**와 글자 수가 바로 바뀜 |
