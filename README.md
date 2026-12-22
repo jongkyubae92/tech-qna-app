@@ -158,7 +158,7 @@ const [formData, setFormData] = useState({ title: '', answer: '' });
 
 **데이터는 두 방향으로 움직이고, 둘 다 props를 씁니다.** 차이는 props로 넘기는 게 **값**이냐 **함수**냐입니다.
 
-- ⬇️ **아래로 (값을 props로 넘김):** 부모가 가진 데이터를 자식에게 내려줍니다.
+- ⬇️ **아래로 (부모가 값과 함수를 props로 넘김):** 부모가 가진 데이터를 자식에게 내려줍니다.
 ```jsx
 // pages/QnaListPage.jsx → components/QnaList.jsx → components/QnaCard.jsx
 <QnaList items={filteredItems} />   // 목록 페이지가 질문 배열을 내려줌
@@ -167,7 +167,7 @@ const [formData, setFormData] = useState({ title: '', answer: '' });
 
 <br>
 
-- ⬆️ **위로 (함수를 props로 넘김):** 부모가 함수를 props로 내려주고, 자식이 그 함수를 호출해서 부모에게 값을 전달합니다.
+- ⬆️ **위로 (자식이 그 함수를 호출해 값을 전달함):** 부모가 함수를 props로 내려주고, 자식이 그 함수를 호출해서 부모에게 값을 전달합니다.
 ```jsx
 // pages/QnaCreatePage.jsx: 부모가 "저장하는 함수"를 props로 내려줌
 <QnaForm onSubmit={handleCreate} />
@@ -176,6 +176,10 @@ const [formData, setFormData] = useState({ title: '', answer: '' });
 onSubmit(formData);   // → 부모의 handleCreate(formData)가 실행되어 Supabase에 저장
 ```
 자식(`QnaForm`)은 어디에 저장하는지 모르고, 저장은 부모가 합니다.
+
+<br>
+
+<img width="1800" height="1130" alt="image" src="https://github.com/user-attachments/assets/25067a55-cea0-4fa2-b7ac-bbb9fef7525e" />
 
 <br>
 
